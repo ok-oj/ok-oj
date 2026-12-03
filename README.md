@@ -31,7 +31,7 @@ else has to.
 |---|---|---|
 | **[sa-credit-scorecard](https://github.com/ok-oj/sa-credit-scorecard)** <br/>`Python` `scikit-learn` `pytest` | Retail application scorecard: monotone WOE binning, points scaling, Gini/KS, PSI, adverse-action reason codes | **Gini 0.636** / KS 0.480 on 9.5k holdout applications |
 | **[cib-credit-rating](https://github.com/ok-oj/cib-credit-rating)** <br/>`Python` `scikit-learn` `reportlab` | Corporate obligor grading for CIB credit risk — 678 firms, 7.8k agency ratings, two evaluation protocols reported side by side | **AUC 0.816** on unseen obligors; written 11-page report |
-| **[aml-alert-triage](https://github.com/ok-oj/aml-alert-triage)** <br/>`Python` `pandas` `scikit-learn` | Financial-crime alert triage: ranks accounts by laundering risk, evaluated at the analyst capacity a bank can actually fund | **precision@k** at a fixed alert budget |
+| **[aml-alert-triage](https://github.com/ok-oj/aml-alert-triage)** <br/>`Python` `pandas` `scikit-learn` | Financial-crime alert triage: ranks accounts by laundering risk across 5.08M transactions, evaluated at the analyst capacity a bank can actually fund | **12.0% precision@100** — 42× lift at a 0.28% base rate |
 
 <sub>Each repo ships tests, strict typing, CI, and a "what this does not show" section. The number in a README is worth nothing without the sentence that limits it.</sub>
 
