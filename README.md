@@ -8,51 +8,58 @@
 
 ```python
 owen_tsebe = {
-    "focus":      "machine learning for banking and credit",
-    "building":   ["credit risk models", "financial crime analytics"],
-    "looking":    "data science / ML roles at South African banks and insurers",
+    "role":       "data scientist / machine learning engineer",
+    "focus":      "models that support decisions where being wrong is expensive",
+    "domains":    ["risk", "fraud", "credit", "pricing", "operations"],
+    "sectors":    "open to any: consulting, financial services, retail,
+                   telecom, insurance, public sector",
     "stack":      ["Python", "SQL", "pandas", "scikit-learn", "pytest"],
     "principle":  "a model is only as good as its validation",
 }
 ```
 
-I build ML systems for problems banks actually pay to solve — credit risk,
-financial crime, and the model governance that sits around both. Every project
-below is tested, reproducible, and reports its own limitations before anyone
-else has to.
+I build machine learning for tabular problems where the cost of a wrong
+prediction is asymmetric — approving a bad risk, missing a fraudulent account,
+mispricing a customer. That shape appears in every industry, so the methods
+transfer: careful splitting, honest metrics, calibrated probabilities, and
+explanations a non-technical stakeholder can act on.
 
 <br/>
 
 ---
 
-### projects
-
-| project | what it does | headline |
-|---|---|---|
-| **[sa-credit-scorecard](https://github.com/ok-oj/sa-credit-scorecard)** <br/>`Python` `scikit-learn` `pytest` | Retail application scorecard: monotone WOE binning, points scaling, Gini/KS, PSI, adverse-action reason codes | **Gini 0.636** / KS 0.480 on 9.5k holdout applications |
-| **[cib-credit-rating](https://github.com/ok-oj/cib-credit-rating)** <br/>`Python` `scikit-learn` `reportlab` | Corporate obligor grading for CIB credit risk — 678 firms, 7.8k agency ratings, two evaluation protocols reported side by side | **AUC 0.816** on unseen obligors; written 11-page report |
-| **[aml-alert-triage](https://github.com/ok-oj/aml-alert-triage)** <br/>`Python` `pandas` `scikit-learn` | Financial-crime alert triage: ranks accounts by laundering risk across 5.08M transactions, evaluated at the analyst capacity a bank can actually fund | **12.0% precision@100** — 42× lift at a 0.28% base rate |
-
-<sub>Each repo ships tests, strict typing, CI, and a "what this does not show" section. The number in a README is worth nothing without the sentence that limits it.</sub>
-
-**Learning in public:** **[ml-foundations](https://github.com/ok-oj/ml-foundations)** — five short runnable steps from loading a CSV to evaluating a credit model, plus a hands-on Git drill. Same data as the scorecard, none of the abstraction.
-
-<br/>
-
----
-
-### what i actually work with
+### what i do
 
 ```diff
-+ credit risk      scorecards, WOE/IV, monotone binning, Gini/KS, PSI,
-+                  obligor grading, PD/LGD/EAD and IFRS 9 concepts
-+ financial crime  alert triage, class imbalance, cost-sensitive thresholds,
-+                  precision at fixed analyst capacity
-+ engineering      Python, pandas, scikit-learn, SQL, pytest, ruff, mypy
-+                  (strict), GitHub Actions, reproducible uv environments
-+ practice         leakage control, grouped and temporal validation, calibration,
-+                  and reporting where a model fails
++ supervised learning on tabular data   classification, imbalanced classes,
++                                       regularised regression, gradient boosting
++ validation and leakage control        grouped and temporal splits, no train/test
++                                       contamination, out-of-time testing
++ evaluation that matches the decision   ROC AUC, PR AUC, precision@k, Brier,
++                                       calibration - never accuracy alone
++ explainability                        reason codes, permutation importance,
++                                       scorecards a regulator or client can read
++ engineering discipline                tests, type checking, CI, reproducible
++                                       environments, documented limitations
 ```
+
+<br/>
+
+---
+
+### selected work
+
+Each project answers one type of question a business actually pays for. Numbers
+are from real runs; every repo carries a "what this does not show" section.
+
+| project | the question it answers | result |
+|---|---|---|
+| **application scorecard** <br/>*credit risk* | Which applicants will repay? Needs to be explainable per decision, not just accurate. | **Gini 0.636**, KS 0.480 · monotone WOE binning, points scaling, adverse-action reason codes |
+| **alert triage** <br/>*fraud / financial crime* | Of the alerts an analyst team can work this week, how many are real? | **12% precision@100** — 42× lift over random at a 0.28% base rate |
+| **corporate risk grading** <br/>*obligor rating* | Can a model reproduce an expert grade from financial ratios, and how much of it is real signal? | **AUC 0.816** on unseen entities · grouped vs temporal validation, 11-page report |
+| **learning series** | Can I explain the pipeline from first principles? | 5 runnable steps: CSV → chart → split → model → metrics, plus a Git drill |
+
+<sub>Source code is private. Happy to walk through any of it, share a repository, or send the written report — just ask.</sub>
 
 <br/>
 
@@ -62,10 +69,11 @@ else has to.
 
 ```python
 # the short version
-1. read the data before modelling it        # class balance, panel structure, leaks
-2. pick the split before the algorithm      # grouped / temporal, never random by default
-3. report the metric the domain uses        # Gini and KS, not accuracy
-4. write the limitation section first       # it is the only part a skeptic reads
+1. read the data before modelling it         # class balance, group structure, leaks
+2. choose the split before the algorithm     # grouped / temporal, never random by default
+3. report the metric the decision needs      # precision@k, Gini, calibration
+4. write the limitation section first        # it is the only part a skeptic reads
+5. leave a test behind for every bug found   # the code stays correct without me
 ```
 
 <br/>
@@ -88,7 +96,9 @@ else has to.
 "so we beat on, boats against the current"
 ```
 
-`owentsebe@gmail.com` · open to data science & ML roles in South African banking
+**Open to data scientist / ML engineer roles — consulting, financial services, retail, telecom, insurance, public sector.**
+
+`owentsebe@gmail.com`
 
 </div>
 
