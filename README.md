@@ -35,6 +35,8 @@ else has to.
 
 <sub>Each repo ships tests, strict typing, CI, and a "what this does not show" section. The number in a README is worth nothing without the sentence that limits it.</sub>
 
+**Learning in public:** **[ml-foundations](https://github.com/ok-oj/ml-foundations)** — five short runnable steps from loading a CSV to evaluating a credit model, plus a hands-on Git drill. Same data as the scorecard, none of the abstraction.
+
 <br/>
 
 ---
