@@ -9,7 +9,7 @@
 ```python
 owen_tsebe = {
     "role":       "data analyst / machine learning",
-    "now":        "technical team, saint-gobain (midrand)",
+    "now":        "technical data analyst, saint-gobain (midrand)",
     "focus":      "models that support decisions where being wrong is expensive",
     "domains":    ["risk", "fraud", "credit", "pricing", "operations"],
     "sectors":    "open to any: consulting, financial services, retail,
