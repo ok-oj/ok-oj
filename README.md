@@ -8,7 +8,7 @@
 
 ```python
 owen_tsebe = {
-    "role":       "data analyst / machine learning",
+    "role":       "data analyst — data science / ml engineering",
     "now":        "technical data analyst, saint-gobain (midrand)",
     "working_on": "khanyi (sgchat) - an internal ai assistant at saint-gobain",
     "focus":      "models that support decisions where being wrong is expensive",
