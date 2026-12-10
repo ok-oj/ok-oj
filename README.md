@@ -8,7 +8,8 @@
 
 ```python
 owen_tsebe = {
-    "role":       "data scientist / machine learning engineer",
+    "role":       "data analyst / machine learning",
+    "now":        "technical team, saint-gobain (midrand)",
     "focus":      "models that support decisions where being wrong is expensive",
     "domains":    ["risk", "fraud", "credit", "pricing", "operations"],
     "sectors":    "open to any: consulting, financial services, retail,
@@ -38,6 +39,8 @@ explanations a non-technical stakeholder can act on.
 +                                       contamination, out-of-time testing
 + evaluation that matches the decision   ROC AUC, PR AUC, precision@k, Brier,
 +                                       calibration - never accuracy alone
++ experimentation                       power and MDE, sample-ratio checks, sequential
++                                       boundaries, CUPED, decision rules written first
 + explainability                        reason codes, permutation importance,
 +                                       scorecards a regulator or client can read
 + engineering discipline                tests, type checking, CI, reproducible
@@ -89,11 +92,12 @@ are from real runs; every repo carries a "what this does not show" section.
 
 | project | the question it answers | result |
 |---|---|---|
+| **[ab-testing](https://github.com/ok-oj/ab-testing)** <br/>*experimentation* | Did the change actually help, or did it just look like it? | **90,189 randomised** · 7-day retention **−0.82 pp, p=0.0016** → **do not ship** · power, SRM, sequential, CUPED |
 | **[sa-credit-scorecard](https://github.com/ok-oj/sa-credit-scorecard)** <br/>*credit risk* | Which applicants will repay? Needs to be explainable per decision, not just accurate. | **Gini 0.636**, KS 0.480 · monotone WOE binning, points scaling, adverse-action reason codes |
 | **[aml-alert-triage](https://github.com/ok-oj/aml-alert-triage)** <br/>*fraud / financial crime* | Of the alerts an analyst team can work this week, how many are real? | **12% precision@100** — 42× lift over random at a 0.28% base rate |
 | **[cib-credit-rating](https://github.com/ok-oj/cib-credit-rating)** <br/>*risk grading* | Can a model reproduce an expert grade from financial ratios, and how much of it is real signal? | **AUC 0.816** on unseen entities · grouped vs temporal validation, 11-page report |
 
-<sub>Each repo ships tests, strict typing, CI, and a limitations section. The number in a README is worth nothing without the sentence that limits it.</sub>
+<sub>Each repo ships tests, strict typing, CI, and a limitations section. The number in a README is worth nothing without the sentence that limits it — and one of these four projects ends in "do not ship", which is the point.</sub>
 
 <br/>
 
@@ -107,7 +111,8 @@ are from real runs; every repo carries a "what this does not show" section.
 2. choose the split before the algorithm     # grouped / temporal, never random by default
 3. report the metric the decision needs      # precision@k, Gini, calibration
 4. write the limitation section first        # it is the only part a skeptic reads
-5. leave a test behind for every bug found   # the code stays correct without me
+5. write the decision rule before the result # ship / hold / reject, agreed in advance
+6. leave a test behind for every bug found   # the code stays correct without me
 ```
 
 <br/>
