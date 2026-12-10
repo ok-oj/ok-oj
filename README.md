@@ -10,11 +10,12 @@
 owen_tsebe = {
     "role":       "data analyst / machine learning",
     "now":        "technical data analyst, saint-gobain (midrand)",
+    "building":   "khanyi - a south african ai chatbot",
     "focus":      "models that support decisions where being wrong is expensive",
     "domains":    ["risk", "fraud", "credit", "pricing", "operations"],
     "sectors":    "open to any: consulting, financial services, retail,
                    telecom, insurance, public sector",
-    "stack":      ["Python", "SQL", "pandas", "NumPy", "scikit-learn",
+    "stack":      ["Python", "SQL", "Snowflake", "pandas", "NumPy", "scikit-learn",
                    "pytest", "Git", "GitHub Actions"],
     "principle":  "a model is only as good as its validation",
 }
