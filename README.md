@@ -10,7 +10,7 @@
 owen_tsebe = {
     "role":       "data analyst / machine learning",
     "now":        "technical data analyst, saint-gobain (midrand)",
-    "building":   "khanyi - a south african ai chatbot",
+    "working_on": "khanyi (sgchat) - an internal ai assistant at saint-gobain",
     "focus":      "models that support decisions where being wrong is expensive",
     "domains":    ["risk", "fraud", "credit", "pricing", "operations"],
     "sectors":    "open to any: consulting, financial services, retail,
